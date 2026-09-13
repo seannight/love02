@@ -78,7 +78,7 @@ toc_sticky: true
 **MCP&Agent挑战赛全国前十强** | 队长 · Godot原创开发 | 2025/08 - 2025/09
 
 ### 项目地址
-[miao.preview.aliyun-zeabur.cn](https://miao.preview.aliyun-zeabur.cn)
+[B站演示视频](https://b23.tv/emBiz6o)
 
 ### 背景
 洞察到当代大学生"不止陪伴更是成长"的深层需求——市面宠物养成游戏"有陪伴无成长"，心理工具"有成长无情感联结"，均无法满足。
