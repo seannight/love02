@@ -1,12 +1,12 @@
 # main links
 main:
-  - title: "首页"
+  - title: "王座大厅"
     url: /
-  - title: "关于我"
+  - title: "骑士档案"
     url: /about/
-  - title: "项目经历"
+  - title: "远征战绩"
     url: /projects/
-  - title: "知识库"
+  - title: "骑士秘典"
     url: /knowledge/
-  - title: "联系我"
+  - title: "缔结同盟"
     url: /contact/

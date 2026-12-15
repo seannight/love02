@@ -1,80 +1,101 @@
 ---
 layout: single
-title: "关于我"
+title: "骑士档案"
 permalink: /about/
 author_profile: true
-toc: true
-toc_sticky: true
+toc: false
 ---
 
-##  关于我
+<div class="k-page">
+  <div class="k-section-head" style="margin-top: 0;">
+    <div class="k-eyebrow">DOSSIER OF THE KNIGHT</div>
+    <h2 class="k-section-title">双生之躯 · 造物者与骑士</h2>
+    <div class="k-divider"><span>◆</span></div>
+    <p class="k-lead">数据科学与大数据技术背景（2024.09 — 2028.06）。热爱创作一切好玩的作品，注重系统思维、洞察与领导力，以全栈 AI 工具链将想法锻造成现实。</p>
+  </div>
 
-热爱创作一切好玩的作品，表达欲旺盛，兴趣爱好广泛，尤其热爱**哲学**和**数学**。
+  <div class="k-gallery">
+    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/white-hero.jpg' | relative_url }}">
+      <img src="{{ '/assets/images/knight/white-hero.jpg' | relative_url }}" alt="圣辉形态 · 白纱花嫁" loading="lazy">
+      <figcaption>✦ 圣辉 · 白纱造梦</figcaption>
+    </figure>
+    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/white-rose.jpg' | relative_url }}">
+      <img src="{{ '/assets/images/knight/white-rose.jpg' | relative_url }}" alt="圣辉形态 · 月下蔷薇" loading="lazy">
+      <figcaption>✦ 圣辉 · 月下蔷薇</figcaption>
+    </figure>
+    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/dark-full.jpg' | relative_url }}">
+      <img src="{{ '/assets/images/knight/dark-full.jpg' | relative_url }}" alt="王权形态 · 黑冠执剑" loading="lazy">
+      <figcaption>♛ 王权 · 黑冠执剑</figcaption>
+    </figure>
+    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/dark-toast.jpg' | relative_url }}">
+      <img src="{{ '/assets/images/knight/dark-toast.jpg' | relative_url }}" alt="王权形态 · 加冕之酌" loading="lazy">
+      <figcaption>♛ 王权 · 加冕之酌</figcaption>
+    </figure>
+  </div>
 
-擅长书法和写作，喜欢的事物，那就是太多了：
+  <section class="k-section-head">
+    <div class="k-eyebrow">CORE CAPABILITIES</div>
+    <h2 class="k-section-title">四枚骑士纹章</h2>
+  </section>
 
-- 📖 阅读、摘抄
-- 🎬 有深度的电影、书评
-- 🏓 乒乓球、羽毛球
-- 🎌 二次元
-- 🎵 Kpop、Jpop
-- 🤖 AIGC、心理学
-- 💡 喜欢乔布斯、马斯克等商业家
+  <div class="k-rune-list">
+    <div class="k-rune-card k-reveal">
+      <i class="k-rune-card__corner k-rune-card__corner--tr" aria-hidden="true"></i><i class="k-rune-card__corner k-rune-card__corner--bl" aria-hidden="true"></i>
+      <div class="k-rune-card__meta"><span>CAPABILITY · I</span><span>ASK / 01</span></div>
+      <h3>AI 产品全栈落地</h3>
+      <p>独立通过 Claude Code / Cursor 等 AI 工具快速开发原型；作为队长 0→1 带领团队斩获 MCP&amp;Agent 挑战赛全国前十强。</p>
+      <div class="k-rune-card__foot">CRAFT &amp; EXECUTION</div>
+    </div>
+    <div class="k-rune-card k-reveal">
+      <i class="k-rune-card__corner k-rune-card__corner--tr" aria-hidden="true"></i><i class="k-rune-card__corner k-rune-card__corner--bl" aria-hidden="true"></i>
+      <div class="k-rune-card__meta"><span>CAPABILITY · II</span><span>ASK / 02</span></div>
+      <h3>行业分享与社区运营</h3>
+      <p>受邀担任 2025 云栖大会演讲嘉宾，分享 AI Agent 实践；Datawhale 运营助教，Task01 打卡率达 30%。</p>
+      <div class="k-rune-card__foot">COMMUNITY &amp; CONNECTION</div>
+    </div>
+    <div class="k-rune-card k-reveal">
+      <i class="k-rune-card__corner k-rune-card__corner--tr" aria-hidden="true"></i><i class="k-rune-card__corner k-rune-card__corner--bl" aria-hidden="true"></i>
+      <div class="k-rune-card__meta"><span>CAPABILITY · III</span><span>ASK / 03</span></div>
+      <h3>数据驱动与技术取舍</h3>
+      <p>主导 RAG / MCP 双引擎 A/B 测试，将客服准确率从 50% 提升至 85%；以基准测试推动 Agent 架构降本 10–32 倍。</p>
+      <div class="k-rune-card__foot">DATA &amp; DECISION</div>
+    </div>
+    <div class="k-rune-card k-reveal">
+      <i class="k-rune-card__corner k-rune-card__corner--tr" aria-hidden="true"></i><i class="k-rune-card__corner k-rune-card__corner--bl" aria-hidden="true"></i>
+      <div class="k-rune-card__meta"><span>CAPABILITY · IV</span><span>ASK / 04</span></div>
+      <h3>敏捷交付与领导力</h3>
+      <p>担任字节跳动青训营队长，带领团队在 10 天内敏捷交付“大数据流计算系统”并通过项目答辩。</p>
+      <div class="k-rune-card__foot">DELIVERY &amp; LEADERSHIP</div>
+    </div>
+  </div>
 
----
+  <section class="k-section-head">
+    <div class="k-eyebrow">ARSENAL &amp; INTERESTS</div>
+    <h2 class="k-section-title">武器库与精神原野</h2>
+  </section>
 
-##  总结
+  <div class="k-aside-block k-reveal">
+    <h3>✦ 职业技能</h3>
+    <div class="k-skill-group"><strong>产品能力</strong>：市场/竞品分析、用户研究、AI Agent 交互设计、PRD/BRD 撰写、MVP 规划、Figma UI 设计</div>
+    <div class="k-skill-group"><strong>技术理解</strong>：RAG、MCP、大模型、全栈 Spec / Vibe Coding、SQL 与 BI 数据分析</div>
+    <div class="k-skill-group"><strong>AI 工具链</strong>：Claude Code、Cursor、Kimi、Gemini、Midjourney、即梦、Godot、AIGC 提示词工程</div>
+    <div class="k-skill-group"><strong>内容与运营</strong>：社区运营、技术写作、小红书/公众号社媒内容制作</div>
+  </div>
 
-热爱创作一切好玩的作品，表达欲旺盛，兴趣爱好广泛，注重培养**系统思维**、**洞察**、**领导力**等，热爱玩新技术（如AIGC、Agent等）。
+  <div class="k-aside-block k-reveal">
+    <h3>♛ 精神原野</h3>
+    <p>阅读摘抄、深度电影与书评、乒乓球与羽毛球、二次元、Kpop / Jpop、AIGC 与心理学，欣赏乔布斯与马斯克等商业探索者。</p>
+    <blockquote>
+      <p>My life didn't please me, so I created my life.<br>—— 我的生活没有取悦我，所以我创造了我的生活。</p>
+    </blockquote>
+  </div>
 
-> *My life didn't please me, so I created my life.*
->
-> **—— 我的生活没有取悦我，所以我创造了我的生活。**
-
----
-
-## 核心经历
-
-- **AI产品实践**：具备全栈MVP落地能力，能独立通过Cursor/Claude Code等AI工具快速开发原型，作为队长从0到1带领项目，斩获MCP&Agent挑战赛全国前十强
-- **社区运营与行业分享**：受邀担任2025云栖大会演讲嘉宾，分享AI Agent相关实践。Datawhale运营助教，Task01打卡率30%，孵化多名优秀学习者
-- **数据驱动优化**：主导AI客服技术方案选型，通过A/B测试将系统问答准确率从50%提升至85%
-- **大厂实践与领导力**：担任字节跳动青训营队长，带领团队在10天内敏捷交付"大数据流计算系统"并通过项目答辩
-
-## 教育背景
-
-**云南民族大学** | 数据科学与大数据技术 | 2024.09 - 2028.06
-
-## 荣誉奖项
-
-- 2025 云栖大会演讲嘉宾
-- 腾讯产品经理进阶版证书
-- "十三泰迪杯数据挖掘大赛"全国二等奖
-- MCP&Agent挑战赛全国前十强
-- 2025互联网+大学生创新创业大赛校级铜奖
-- 云南省大学生创业创新项目国家级一般项目第二参与人
-- 2025 Datawhale AI夏令营第二期优秀学习者、优秀队长、运营助教
-- 字节青训营队长
-
-## 职业技能
-
-**产品能力**：市场/竞品分析、用户研究、AI Agent交互设计、PRD/BRD撰写、MVP规划、UI设计（Figma）
-
-**工具**：Claude Code、Cursor、Kimi、Gemini、Midjourney、即梦、SQL、Figma、剪映、AIGC提示词工程
-
-**技术理解**：RAG、MCP、大模型、全栈vibe coding（中高级开发程度）
-
-**数据能力**：A/B测试、用户行为分析、产品指标监控、SQL、BI
-
-**内容能力**：社区运营（Datawhale助教）、技术写作、社媒内容制作（小红书/公众号）
-
-## 联系方式
-
-- **邮箱**：zjw123456_123@qq.com
-- **期望城市**：深圳、杭州、上海
-- **GitHub**：[github.com/seannight](https://github.com/seannight)
-
-## 视频作品
-
-- [EgoSync--原创AI宠物养成陪伴游戏](https://www.bilibili.com/video/BV1d3tv6fEFw/) - B站
-- [明日香的救赎--献给所有的新世纪福音战士！](https://www.bilibili.com/video/pJF6viN) - B站
-- [你的努力正在贬值！\| AI时代生存法则](https://www.bilibili.com/video/i1yk9DR) - B站
+  <div class="k-aside-block k-reveal">
+    <h3>◆ 影像残卷</h3>
+    <ul>
+      <li><a href="https://www.bilibili.com/video/BV1d3tv6fEFw/" target="_blank" rel="noopener">EgoSync — 原创 AI 宠物养成陪伴游戏</a></li>
+      <li><a href="https://www.bilibili.com/video/pJF6viN" target="_blank" rel="noopener">明日香的救赎 — 献给所有的新世纪福音战士</a></li>
+      <li><a href="https://www.bilibili.com/video/i1yk9DR" target="_blank" rel="noopener">你的努力正在贬值！| AI 时代生存法则</a></li>
+    </ul>
+  </div>
+</div>

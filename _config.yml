@@ -12,16 +12,16 @@
 
 # theme                  : "minimal-mistakes-jekyll"
 remote_theme           : "mmistakes/minimal-mistakes"
-minimal_mistakes_skin    : "mint" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise", "catppuccin_latte", "catppuccin_mocha"
+minimal_mistakes_skin    : "dark" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise", "catppuccin_latte", "catppuccin_mocha"
 
 # Site Settings
 locale                   : "zh-CN"
 rtl                      : # true, false (default) # turns direction of the page into right to left for RTL languages
 title                    : "ASK"
 title_separator          : "-"
-subtitle                 : "创作者 · AI实践者 · 终身学习"
+subtitle                 : "造物者与骑士 · AI 产品实践者"
 name                     : "ASK"
-description              : "热爱创作一切好玩的作品，表达欲旺盛，兴趣爱好广泛，尤其热爱哲学和数学。"
+description              : "左手白蔷薇造梦，右手黑王冠掌权。于灰雾与秩序之间，锻造 AI 产品新物种。"
 url                      : "https://seannight.github.io"
 baseurl                  : "/love02"
 repository               : "seannight/love02"
@@ -32,7 +32,7 @@ breadcrumbs              : # true, false (default)
 words_per_minute         : 200
 enable_copy_code_button  : # true, false (default)
 copyright                : # "copyright" name, defaults to site.title
-copyright_url            : # "copyright" URL, defaults to site.url
+copyright_url            : "https://seannight.github.io/love02/" # defaults to site.url
 comments:
   provider               : # false (default), "disqus", "discourse", "facebook", "staticman", "staticman_v2", "utterances", "giscus", "custom"
   disqus:
@@ -115,15 +115,12 @@ analytics:
 # Site Author
 author:
   name             : "ASK"
-  avatar           : /assets/images/bio-photo.jpg
-  bio              : "热爱创作 | 终身学习 | 探索边界"
+  avatar           : /assets/images/knight/avatar.jpg
+  bio              : "造物者与骑士<br>AI PM · 创业者"
   location         : "中国"
   email            : zjw123456_123@qq.com
   # fediverse      : "@you@instance.social"  # used for fediverse:creator meta tag
   links:
-    - label: "邮箱"
-      icon: "fas fa-fw fa-envelope"
-      url: "mailto:zjw123456_123@qq.com"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/seannight"
@@ -131,26 +128,13 @@ author:
 # Site Footer
 footer:
   links:
-    - label: "Twitter"
-      icon: "fab fa-fw fa-square-x-twitter"
-      # url:
-      # rel: "me"  # optional: adds rel attribute (e.g. for IndieWeb web sign-in)
-    - label: "Facebook"
-      icon: "fab fa-fw fa-square-facebook"
-      # url:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
-      # url:
-    - label: "GitLab"
-      icon: "fab fa-fw fa-gitlab"
-      # url:
-    - label: "Bitbucket"
-      icon: "fab fa-fw fa-bitbucket"
-      # url:
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      # url:
-  since: "2013"
+      url: "https://github.com/seannight"
+    - label: "Email"
+      icon: "fas fa-fw fa-envelope"
+      url: "mailto:zjw123456_123@qq.com"
+  since: "2026"
 
 
 # Reading Files
