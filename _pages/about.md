@@ -15,20 +15,20 @@ toc: false
   </div>
 
   <div class="k-gallery">
-    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/white-hero.jpg' | relative_url }}">
-      <img src="{{ '/assets/images/knight/white-hero.jpg' | relative_url }}" alt="圣辉形态 · 白纱花嫁" loading="lazy">
+    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/white-hero.webp' | relative_url }}">
+      <img src="{{ '/assets/images/knight/white-hero.webp' | relative_url }}" alt="圣辉形态 · 白纱花嫁" width="933" height="1400" loading="lazy" decoding="async">
       <figcaption>✦ 圣辉 · 白纱造梦</figcaption>
     </figure>
-    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/white-rose.jpg' | relative_url }}">
-      <img src="{{ '/assets/images/knight/white-rose.jpg' | relative_url }}" alt="圣辉形态 · 月下蔷薇" loading="lazy">
+    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/white-rose.webp' | relative_url }}">
+      <img src="{{ '/assets/images/knight/white-rose.webp' | relative_url }}" alt="圣辉形态 · 月下蔷薇" width="800" height="1200" loading="lazy" decoding="async">
       <figcaption>✦ 圣辉 · 月下蔷薇</figcaption>
     </figure>
-    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/dark-full.jpg' | relative_url }}">
-      <img src="{{ '/assets/images/knight/dark-full.jpg' | relative_url }}" alt="王权形态 · 黑冠执剑" loading="lazy">
+    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/dark-full.webp' | relative_url }}">
+      <img src="{{ '/assets/images/knight/dark-full.webp' | relative_url }}" alt="王权形态 · 黑冠执剑" width="799" height="1200" loading="lazy" decoding="async">
       <figcaption>♛ 王权 · 黑冠执剑</figcaption>
     </figure>
-    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/dark-toast.jpg' | relative_url }}">
-      <img src="{{ '/assets/images/knight/dark-toast.jpg' | relative_url }}" alt="王权形态 · 加冕之酌" loading="lazy">
+    <figure class="k-reveal" data-lightbox="{{ '/assets/images/knight/dark-toast.webp' | relative_url }}">
+      <img src="{{ '/assets/images/knight/dark-toast.webp' | relative_url }}" alt="王权形态 · 加冕之酌" width="900" height="1200" loading="lazy" decoding="async">
       <figcaption>♛ 王权 · 加冕之酌</figcaption>
     </figure>
   </div>

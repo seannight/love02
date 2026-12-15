@@ -623,11 +623,11 @@ html.realm-royal .k-btn--primary {
 }
 
 .k-hero__bg--holy {
-  background-image: url("../images/knight/white-hero.jpg");
+  background-image: url("../images/knight/white-hero.webp");
 }
 
 .k-hero__bg--royal {
-  background-image: url("../images/knight/dark-hero.jpg");
+  background-image: url("../images/knight/dark-hero.webp");
 }
 
 html:not(.realm-royal) .k-hero__bg--holy,
@@ -825,8 +825,8 @@ html.realm-royal .k-quote-holy {
   mask-composite: intersect;
 }
 
-.k-hero__portrait--holy { background-image: url("../images/knight/white-hero.jpg"); }
-.k-hero__portrait--royal { background-image: url("../images/knight/dark-hero.jpg"); }
+.k-hero__portrait--holy { background-image: url("../images/knight/white-hero.webp"); }
+.k-hero__portrait--royal { background-image: url("../images/knight/dark-hero.webp"); }
 
 html:not(.realm-royal) .k-hero__portrait--holy,
 html.realm-royal .k-hero__portrait--royal {
@@ -1338,43 +1338,440 @@ html.realm-royal .k-rune-card {
 
 /* Knowledge Page Dark Harmony --------------------------------------------- */
 
+.k-codex-intro {
+  margin: 0 0 1.5em;
+  padding: 1.1em 1.25em;
+  border-left: 2px solid var(--k-accent);
+  background: var(--k-card);
+  color: var(--k-muted);
+}
+
+.k-codex-intro p {
+  margin: 0.45em 0 0;
+  font-size: 0.92em;
+  line-height: 1.8;
+}
+
+.knowledge-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
 .knowledge-container .category-bookmark {
+  position: relative;
+  min-width: 0;
+  padding: 22px 22px 18px;
+  overflow: hidden;
+  border-radius: 6px;
   background: var(--k-card) !important;
   border: 1px solid var(--k-border);
   box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.35s var(--k-ease), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.knowledge-container .category-bookmark:last-child {
+  grid-column: 1 / -1;
 }
 
 .knowledge-container .category-bookmark:hover {
+  transform: translateY(-4px);
   border-color: var(--k-border-strong);
   box-shadow: 0 10px 30px var(--k-glow);
 }
 
+.knowledge-container .category-bookmark:focus-visible {
+  outline: 2px solid var(--k-accent-bright);
+  outline-offset: 4px;
+}
+
+.knowledge-container .bookmark-num {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  opacity: 0.65;
+}
+
+.knowledge-container .bookmark-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  border: 1px solid var(--k-border-strong);
+  border-radius: 50%;
+  color: var(--k-accent-bright);
+  background: var(--k-card-solid);
+}
+
+.knowledge-container .bookmark-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
 .knowledge-container .bookmark-title {
+  margin-bottom: 8px;
   color: var(--k-heading) !important;
   font-family: var(--k-font-serif);
+  font-size: 1.1em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 .knowledge-container .bookmark-count {
   color: var(--k-muted) !important;
+  font-size: 0.8em;
+  letter-spacing: 0.03em;
 }
 
 .map-gallery {
-  background: var(--k-card) !important;
-  border-color: var(--k-border) !important;
-}
-
-.map-gallery-title {
-  color: var(--k-heading) !important;
-  border-bottom-color: var(--k-border) !important;
+  display: none;
 }
 
 .map-item {
+  overflow: hidden;
+  border: 1px solid var(--k-border);
   background: var(--k-card-solid) !important;
-  border-color: var(--k-border) !important;
+}
+
+.map-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
 }
 
 .map-item-title {
+  padding: 12px;
   color: var(--k-text) !important;
+  text-align: center;
+}
+
+/* Fullscreen knowledge constellation -------------------------------------- */
+
+.k-codex[hidden] {
+  display: none;
+}
+
+.k-codex {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  color: var(--k-text);
+  background:
+    radial-gradient(circle at 50% 48%, var(--k-glow), transparent 34%),
+    var(--k-bg);
+  transition: opacity 0.22s ease;
+}
+
+.k-codex.is-open {
+  opacity: 1;
+}
+
+.k-codex__topbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 24px;
+  min-height: 84px;
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--k-border);
+  background: var(--k-bg-elev);
+}
+
+.k-codex__back,
+.k-codex__close {
+  border: 1px solid var(--k-border);
+  color: var(--k-heading);
+  background: transparent;
+  cursor: pointer;
+}
+
+.k-codex__back {
+  padding: 8px 12px;
+  font-family: var(--k-font-serif);
+  font-size: 0.82em;
+}
+
+.k-codex__close {
+  width: 38px;
+  height: 38px;
+  font-size: 1.1em;
+}
+
+.k-codex__back:hover,
+.k-codex__close:hover {
+  border-color: var(--k-accent);
+  color: var(--k-accent-bright);
+}
+
+.k-codex__heading {
+  min-width: 0;
+  text-align: center;
+}
+
+.k-codex__heading > span {
+  font-family: var(--k-font-latin);
+  font-size: 0.62em;
+  letter-spacing: 0.22em;
+  color: var(--k-accent);
+}
+
+.k-codex__heading h2 {
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: var(--k-heading);
+  font-family: var(--k-font-serif);
+  font-size: 1.08em;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-codex__count {
+  font-family: var(--k-font-latin);
+  font-size: 0.66em;
+  letter-spacing: 0.12em;
+  color: var(--k-muted);
+  white-space: nowrap;
+}
+
+.k-codex__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.k-codex__canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(var(--k-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--k-border) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center;
+}
+
+.k-codex__canvas::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(ellipse at center, transparent 25%, var(--k-bg) 92%);
+  pointer-events: none;
+}
+
+.k-codex__links {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.k-codex__link,
+.k-codex__trunk {
+  fill: none;
+  stroke: var(--k-accent);
+  stroke-width: 1.15;
+  opacity: 0.38;
+  vector-effect: non-scaling-stroke;
+}
+
+.k-codex__trunk {
+  opacity: 0.28;
+}
+
+.k-codex__link--mesh {
+  stroke-dasharray: 3 5;
+  opacity: 0.18;
+}
+
+.k-codex__core {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 184px;
+  height: 96px;
+  padding: 12px;
+  border: 1px solid var(--k-border-strong);
+  box-shadow: 0 0 0 7px var(--k-bg), 0 0 42px var(--k-glow);
+  color: var(--k-heading);
+  background: var(--k-card-solid);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.k-codex__core span,
+.k-codex__core small {
+  font-family: var(--k-font-latin);
+  font-size: 0.58em;
+  letter-spacing: 0.16em;
+  color: var(--k-accent);
+}
+
+.k-codex__core strong {
+  margin: 5px 0;
+  font-family: var(--k-font-serif);
+  font-size: 0.82em;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.k-codex__core small {
+  color: var(--k-muted);
+}
+
+.k-codex__node {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 24px 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  width: 148px;
+  min-height: 50px;
+  padding: 5px 7px;
+  border: 1px solid var(--k-border);
+  border-radius: 3px;
+  opacity: 0;
+  color: var(--k-text);
+  background: var(--k-card-solid);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 0.45s ease calc(var(--node-index) * 16ms),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.k-codex__node.is-visible {
+  opacity: 1;
+}
+
+.k-codex__node:hover,
+.k-codex__node:focus-visible {
+  z-index: 4;
+  border-color: var(--k-accent-bright);
+  box-shadow: 0 0 24px var(--k-glow);
+  outline: none;
+}
+
+.k-codex__node-num {
+  font-family: var(--k-font-latin);
+  font-size: 0.68em;
+  color: var(--k-accent);
+}
+
+.k-codex__node img {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--k-border);
+  object-fit: cover;
+  background: var(--k-bg);
+}
+
+.k-codex__node-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--k-font-serif);
+  font-size: 0.68em;
+  line-height: 1.45;
+  text-align: left;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.k-codex__footer {
+  min-height: 36px;
+  padding: 9px 20px;
+  border-top: 1px solid var(--k-border);
+  color: var(--k-muted);
+  background: var(--k-bg-elev);
+  font-size: 0.68em;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .knowledge-container {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .knowledge-container .category-bookmark:last-child {
+    grid-column: auto;
+  }
+
+  .k-codex__topbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    min-height: 68px;
+    padding: 10px 12px;
+  }
+
+  .k-codex__back {
+    padding: 7px;
+    font-size: 0.72em;
+  }
+
+  .k-codex__heading > span,
+  .k-codex__count {
+    display: none;
+  }
+
+  .k-codex__heading h2 {
+    font-size: 0.88em;
+  }
+
+  .k-codex__stage {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .k-codex__canvas {
+    background-size: 48px 48px;
+  }
+
+  .k-codex__core {
+    width: 224px;
+    height: 76px;
+    box-shadow: 0 0 0 5px var(--k-bg), 0 0 28px var(--k-glow);
+  }
+
+  .k-codex__node {
+    grid-template-columns: 26px 40px minmax(0, 1fr);
+    width: min(248px, 76vw);
+    min-height: 54px;
+  }
+
+  .k-codex__node img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .k-codex__node-title {
+    font-size: 0.72em;
+  }
+
+  .k-codex__footer {
+    font-size: 0.6em;
+    line-height: 1.5;
+  }
 }
 
 /* Lightbox ---------------------------------------------------------------- */
@@ -1737,17 +2134,28 @@ html.realm-royal .k-poster-frame::after {
   transform: translateY(0);
 }
 
-/* Lightbox: scrollable top-aligned reading for tall posters on all screens */
+/* Lightbox: centered knowledge images; tall home poster remains scrollable */
 .k-lightbox {
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.k-lightbox img {
+  max-width: min(1200px, 96vw);
+  max-height: 92vh;
+}
+
+.k-lightbox.k-lightbox--poster {
+  align-items: flex-start;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
   padding: 64px 16px 48px;
 }
 
-.k-lightbox img {
+.k-lightbox.k-lightbox--poster img {
   max-width: 100%;
   max-height: none;
 }

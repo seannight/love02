@@ -21,7 +21,7 @@ toc: false
     </h1>
     <div class="k-hero__name">张健雯</div>
     <div class="k-divider"><span>◆</span></div>
-    <p class="k-hero__role">B 端 AI 产品经理探索者 · 创业者 · 游戏人生布局者</p>
+    <p class="k-hero__role">B 端 AI 产品经理 · 创业者 · 游戏人生布局者</p>
     <p class="k-hero__quote k-quote-holy">“左手白蔷薇造梦，右手黑王冠掌权。于灰雾与秩序之间，锻造 AI 产品新物种。”</p>
     <p class="k-hero__quote k-quote-royal">“于灰雾中执剑，在秩序之上加冕。以系统思维为盾，以商业洞察为刃。”</p>
 
@@ -58,10 +58,11 @@ toc: false
 <div class="k-poster-layout">
   <div class="k-reveal">
     <div class="k-poster-frame">
-      <img src="{{ '/assets/images/knight/poster-intro.jpg' | relative_url }}"
+      <img src="{{ '/assets/images/knight/poster-intro.webp' | relative_url }}"
            alt="ASK 哥特式个人介绍海报"
-           data-lightbox="{{ '/assets/images/knight/poster-full.jpg' | relative_url }}"
-           loading="lazy">
+           width="1200" height="1600"
+           data-lightbox="{{ '/assets/images/knight/poster-full.webp' | relative_url }}"
+           loading="lazy" decoding="async">
     </div>
     <div class="k-poster-caption">
       <span>✦ 60 秒速览 · 长按或点击放大阅览</span>
@@ -151,5 +152,5 @@ toc: false
 </div>
 
 <div class="k-section-head k-reveal">
-  <a class="k-btn k-btn--ghost" href="{{ '/projects/' | relative_url }}"><span class="k-btn__inner">检阅全部五段远征战绩 <span class="k-btn__icon k-btn__icon--right">→</span></span></a>
+  <a class="k-btn k-btn--ghost" href="{{ '/projects/' | relative_url }}"><span class="k-btn__inner">检阅全部六段远征战绩 <span class="k-btn__icon k-btn__icon--right">→</span></span></a>
 </div>

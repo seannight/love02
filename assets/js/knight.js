@@ -145,35 +145,70 @@
 
   function initLightbox() {
     var triggers = document.querySelectorAll("[data-lightbox]");
-    if (!triggers.length) return;
+    if (!triggers.length) return null;
+
     var box = document.createElement("div");
     box.className = "k-lightbox";
     box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", "图片全屏阅览");
+    box.setAttribute("aria-hidden", "true");
     box.innerHTML =
-      '<button type="button" class="k-lightbox__close" aria-label="关闭">✕</button>' +
+      '<button type="button" class="k-lightbox__close" aria-label="关闭图片">✕</button>' +
       '<img alt="">' +
-      '<div class="k-lightbox__hint">上下滑动阅览全卷 · 点击空白处关闭</div>';
+      '<div class="k-lightbox__hint">点击空白处或按 ESC 关闭</div>';
     document.body.appendChild(box);
+
     var img = box.querySelector("img");
+    var hint = box.querySelector(".k-lightbox__hint");
+    var lastFocus = null;
+
+    function isOpen() {
+      return box.classList.contains("is-open");
+    }
+
+    function open(src, trigger, options) {
+      if (!src) return;
+      options = options || {};
+      lastFocus = trigger || document.activeElement;
+      box.classList.toggle("k-lightbox--poster", !!options.poster);
+      img.alt = options.alt || (trigger && trigger.getAttribute("alt")) || "全屏图片";
+      hint.textContent = options.hint || (options.poster
+        ? "上下滑动阅览全卷 · 点击空白处或按 ESC 关闭"
+        : "图片已居中完整展示 · 点击空白处或按 ESC 关闭");
+      img.src = src;
+      box.scrollTop = 0;
+      box.classList.add("is-open");
+      box.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (smoothScroller) smoothScroller.stop();
+      window.requestAnimationFrame(function () {
+        box.querySelector(".k-lightbox__close").focus({ preventScroll: true });
+      });
+    }
 
     function close() {
+      if (!isOpen()) return;
       box.classList.remove("is-open");
+      box.setAttribute("aria-hidden", "true");
       img.src = "";
-      document.body.style.overflow = "";
-      if (smoothScroller) smoothScroller.start();
+      if (!document.querySelector(".k-codex.is-open")) {
+        document.body.style.overflow = "";
+        if (smoothScroller) smoothScroller.start();
+      }
+      if (lastFocus && document.contains(lastFocus)) {
+        lastFocus.focus({ preventScroll: true });
+      }
     }
 
     triggers.forEach(function (el) {
       el.addEventListener("click", function (e) {
         e.preventDefault();
-        var src = el.getAttribute("data-lightbox") || el.getAttribute("src") || el.getAttribute("href");
-        if (!src) return;
-        img.src = src;
-        box.scrollTop = 0;
-        box.classList.add("is-open");
-        document.body.style.overflow = "hidden";
-        if (smoothScroller) smoothScroller.stop();
+        var src = el.getAttribute("data-full-src") || el.getAttribute("data-lightbox") || el.getAttribute("src") || el.getAttribute("href");
+        open(src, el, {
+          poster: !!el.closest(".k-poster-frame"),
+          alt: el.getAttribute("alt")
+        });
       });
     });
 
@@ -181,8 +216,269 @@
       if (e.target === box || e.target.closest(".k-lightbox__close")) close();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && box.classList.contains("is-open")) close();
+      if (e.key === "Escape" && isOpen()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        close();
+      }
     });
+
+    return { open: open, close: close, isOpen: isOpen };
+  }
+
+  function initKnowledgeGraph(lightbox) {
+    var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-codex-trigger]"));
+    if (!triggers.length || !lightbox) return;
+
+    var overlay = document.createElement("div");
+    overlay.className = "k-codex";
+    overlay.hidden = true;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "k-codex-title");
+    overlay.innerHTML =
+      '<header class="k-codex__topbar">' +
+        '<button type="button" class="k-codex__back">← 返回秘典</button>' +
+        '<div class="k-codex__heading"><span>KNOWLEDGE CONSTELLATION</span><h2 id="k-codex-title"></h2></div>' +
+        '<div class="k-codex__count"></div>' +
+        '<button type="button" class="k-codex__close" aria-label="关闭知识图谱">✕</button>' +
+      '</header>' +
+      '<div class="k-codex__stage">' +
+        '<div class="k-codex__canvas"><svg class="k-codex__links" aria-hidden="true"></svg></div>' +
+      '</div>' +
+      '<footer class="k-codex__footer">节点严格按原始编纂顺序展开 · 点击节点居中阅览 · ESC 返回</footer>';
+    document.body.appendChild(overlay);
+
+    var titleEl = overlay.querySelector("#k-codex-title");
+    var countEl = overlay.querySelector(".k-codex__count");
+    var stage = overlay.querySelector(".k-codex__stage");
+    var canvas = overlay.querySelector(".k-codex__canvas");
+    var svg = overlay.querySelector(".k-codex__links");
+    var closeButton = overlay.querySelector(".k-codex__close");
+    var currentTrigger = null;
+    var nodeButtons = [];
+    var closeTimer = null;
+
+    function isMobileTree() {
+      return window.matchMedia("(max-width: 760px)").matches;
+    }
+
+    function addPath(d, className) {
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", d);
+      path.setAttribute("class", className || "k-codex__link");
+      svg.appendChild(path);
+    }
+
+    function place(el, x, y) {
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+    }
+
+    function layout() {
+      if (overlay.hidden || !nodeButtons.length) return;
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var width = rect.width;
+      var height = rect.height;
+      svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+      svg.innerHTML = "";
+      var core = canvas.querySelector(".k-codex__core");
+
+      if (isMobileTree()) {
+        var totalHeight = Math.max(stage.clientHeight, 190 + nodeButtons.length * 82);
+        canvas.style.height = totalHeight + "px";
+        svg.setAttribute("viewBox", "0 0 " + width + " " + totalHeight);
+        var centerX = width / 2;
+        place(core, centerX, 58);
+        var lastY = 142 + (nodeButtons.length - 1) * 82;
+        addPath("M " + centerX + " 94 L " + centerX + " " + lastY, "k-codex__trunk");
+        nodeButtons.forEach(function (button, index) {
+          var y = 142 + index * 82;
+          var direction = index % 2 ? 1 : -1;
+          var edgeX = centerX + direction * Math.min(126, width * 0.32);
+          place(button, centerX, y);
+          addPath("M " + centerX + " " + y + " C " + (centerX + direction * 34) + " " + y + " " + (edgeX - direction * 26) + " " + y + " " + edgeX + " " + y);
+        });
+        return;
+      }
+
+      canvas.style.height = "100%";
+      var count = nodeButtons.length;
+      var center = { x: width / 2, y: height / 2 };
+      place(core, center.x, center.y);
+      var innerCount = count <= 10 ? 0 : Math.min(8, Math.ceil(count * 0.3));
+      var positions = [];
+      var innerPositions = [];
+
+      nodeButtons.forEach(function (button, index) {
+        var point;
+        if (index < innerCount) {
+          var innerAngle = -Math.PI / 2 + (Math.PI * 2 * index / innerCount);
+          point = {
+            x: center.x + Math.cos(innerAngle) * width * 0.205,
+            y: center.y + Math.sin(innerAngle) * height * 0.22
+          };
+          innerPositions.push(point);
+        } else {
+          var outerIndex = index - innerCount;
+          var outerCount = count - innerCount;
+          var outerAngle = -Math.PI / 2 + (Math.PI * 2 * outerIndex / outerCount);
+          point = {
+            x: center.x + Math.cos(outerAngle) * width * 0.405,
+            y: center.y + Math.sin(outerAngle) * height * 0.375
+          };
+        }
+        positions.push(point);
+        place(button, point.x, point.y);
+
+        var source = center;
+        if (index >= innerCount && innerPositions.length) {
+          source = innerPositions[Math.min(innerPositions.length - 1, Math.floor((index - innerCount) * innerPositions.length / (count - innerCount)))];
+        }
+        var bend = index >= innerCount ? (source.x + point.x) / 2 : center.x;
+        addPath("M " + source.x + " " + source.y + " C " + bend + " " + source.y + " " + bend + " " + point.y + " " + point.x + " " + point.y);
+      });
+
+      // Subtle ring connections give the radial tree a neural-network quality.
+      if (innerPositions.length > 2) {
+        for (var ringIndex = 0; ringIndex < innerPositions.length; ringIndex++) {
+          var a = innerPositions[ringIndex];
+          var b = innerPositions[(ringIndex + 1) % innerPositions.length];
+          addPath("M " + a.x + " " + a.y + " L " + b.x + " " + b.y, "k-codex__link k-codex__link--mesh");
+        }
+      }
+      if (count - innerCount > 2) {
+        for (var meshIndex = innerCount; meshIndex < count; meshIndex++) {
+          var c = positions[meshIndex];
+          var d = positions[meshIndex === count - 1 ? innerCount : meshIndex + 1];
+          addPath("M " + c.x + " " + c.y + " L " + d.x + " " + d.y, "k-codex__link k-codex__link--mesh");
+        }
+      }
+    }
+
+    function buildGraph(trigger) {
+      var category = trigger.getAttribute("data-category");
+      var gallery = document.getElementById(category);
+      if (!gallery) return;
+      var items = Array.prototype.slice.call(gallery.querySelectorAll(".map-item"));
+      if (!items.length) return;
+
+      currentTrigger = trigger;
+      nodeButtons = [];
+      svg.innerHTML = "";
+      canvas.querySelectorAll(".k-codex__node, .k-codex__core").forEach(function (el) { el.remove(); });
+      stage.scrollTop = 0;
+
+      var title = trigger.querySelector(".bookmark-title").textContent.trim();
+      titleEl.textContent = title;
+      countEl.textContent = String(items.length).padStart(2, "0") + " NODES · 按原序展开";
+      triggers.forEach(function (card) { card.classList.toggle("is-selected", card === trigger); });
+
+      var core = document.createElement("div");
+      core.className = "k-codex__core";
+      core.innerHTML = '<span>' + trigger.querySelector(".bookmark-num").textContent + '</span><strong>' + title + '</strong><small>ORIGINAL ORDER</small>';
+      canvas.appendChild(core);
+
+      items.forEach(function (item, index) {
+        var sourceImage = item.querySelector("img");
+        var sourceTitle = item.querySelector(".map-item-title");
+        var nodeTitle = sourceTitle ? sourceTitle.textContent.trim() : (sourceImage.getAttribute("alt") || "知识节点");
+        var fullSrc = sourceImage.getAttribute("data-full-src") || sourceImage.getAttribute("data-lightbox");
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "k-codex__node";
+        button.style.setProperty("--node-index", index);
+        button.setAttribute("aria-label", "第 " + (index + 1) + " 张：" + nodeTitle);
+        button.innerHTML = '<span class="k-codex__node-num">' + String(index + 1).padStart(2, "0") + '</span>';
+
+        var thumb = document.createElement("img");
+        thumb.src = sourceImage.getAttribute("src");
+        thumb.alt = "";
+        thumb.loading = "lazy";
+        thumb.decoding = "async";
+        button.appendChild(thumb);
+
+        var label = document.createElement("span");
+        label.className = "k-codex__node-title";
+        label.textContent = nodeTitle;
+        button.appendChild(label);
+
+        button.addEventListener("click", function () {
+          lightbox.open(fullSrc, button, {
+            alt: nodeTitle,
+            hint: "第 " + (index + 1) + " / " + items.length + " 节点 · 点击空白处返回图谱"
+          });
+        });
+        canvas.appendChild(button);
+        nodeButtons.push(button);
+      });
+
+      window.requestAnimationFrame(function () {
+        layout();
+        nodeButtons.forEach(function (button) { button.classList.add("is-visible"); });
+      });
+    }
+
+    function open(trigger) {
+      if (closeTimer) window.clearTimeout(closeTimer);
+      buildGraph(trigger);
+      if (!currentTrigger) return;
+      overlay.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (smoothScroller) smoothScroller.stop();
+      window.requestAnimationFrame(function () {
+        overlay.classList.add("is-open");
+        closeButton.focus({ preventScroll: true });
+      });
+    }
+
+    function close() {
+      if (overlay.hidden) return;
+      overlay.classList.remove("is-open");
+      closeTimer = window.setTimeout(function () {
+        overlay.hidden = true;
+        canvas.style.height = "";
+        svg.innerHTML = "";
+      }, 220);
+      triggers.forEach(function (card) { card.classList.remove("is-selected"); });
+      if (!lightbox.isOpen()) {
+        document.body.style.overflow = "";
+        if (smoothScroller) smoothScroller.start();
+      }
+      if (currentTrigger) currentTrigger.focus({ preventScroll: true });
+      currentTrigger = null;
+    }
+
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener("click", function () { open(trigger); });
+      trigger.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open(trigger);
+        }
+      });
+    });
+    overlay.querySelector(".k-codex__back").addEventListener("click", close);
+    closeButton.addEventListener("click", close);
+
+    document.addEventListener("keydown", function (e) {
+      if (!overlay.classList.contains("is-open") || lightbox.isOpen()) return;
+      if (e.key === "Escape") close();
+      if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && document.activeElement.classList.contains("k-codex__node")) {
+        var currentIndex = nodeButtons.indexOf(document.activeElement);
+        var nextIndex = e.key === "ArrowRight" ? currentIndex + 1 : currentIndex - 1;
+        nextIndex = (nextIndex + nodeButtons.length) % nodeButtons.length;
+        nodeButtons[nextIndex].focus();
+      }
+    });
+
+    var resizeFrame = null;
+    window.addEventListener("resize", function () {
+      if (overlay.hidden) return;
+      if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
+      resizeFrame = window.requestAnimationFrame(layout);
+    }, { passive: true });
   }
 
   function initExpeditionDeck() {
@@ -727,7 +1023,8 @@
     initMastheadHeight();
     initActiveNav();
     initReveal();
-    initLightbox();
+    var lightbox = initLightbox();
+    initKnowledgeGraph(lightbox);
     initExpeditionDeck();
     initSmoothScrollAndMotion();
     initPageTransition();

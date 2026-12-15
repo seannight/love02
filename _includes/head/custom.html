@@ -3,6 +3,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♜</text></svg>">
+{% if page.url == "/" %}
+<link rel="preload" as="image" href="{{ '/assets/images/knight/white-hero.webp' | relative_url }}" type="image/webp">
+<link rel="preload" as="image" href="{{ '/assets/images/knight/dark-hero.webp' | relative_url }}" type="image/webp">
+{% endif %}
 <script>
   (function() {
     try {
