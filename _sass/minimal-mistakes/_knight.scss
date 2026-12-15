@@ -622,11 +622,13 @@ html.realm-royal .k-btn--primary {
   transition: opacity 1.2s var(--k-ease), transform 8s ease-out, filter 0.8s ease;
 }
 
-.k-hero__bg--holy {
+html:not(.realm-royal) .k-hero__bg--holy,
+html:not(.realm-royal) .k-hero__portrait--holy {
   background-image: url("../images/knight/white-hero.webp");
 }
 
-.k-hero__bg--royal {
+html.realm-royal .k-hero__bg--royal,
+html.realm-royal .k-hero__portrait--royal {
   background-image: url("../images/knight/dark-hero.webp");
 }
 
@@ -824,9 +826,6 @@ html.realm-royal .k-quote-holy {
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
-
-.k-hero__portrait--holy { background-image: url("../images/knight/white-hero.webp"); }
-.k-hero__portrait--royal { background-image: url("../images/knight/dark-hero.webp"); }
 
 html:not(.realm-royal) .k-hero__portrait--holy,
 html.realm-royal .k-hero__portrait--royal {

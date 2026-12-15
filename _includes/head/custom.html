@@ -4,9 +4,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♜</text></svg>">
 {% if page.url == "/" %}
-<link rel="preload" as="image" href="{{ '/assets/images/knight/white-hero.webp' | relative_url }}" type="image/webp">
-<link rel="preload" as="image" href="{{ '/assets/images/knight/dark-hero.webp' | relative_url }}" type="image/webp">
-{% endif %}
+<script>
+  (function() {
+    var realm = 'holy';
+    try {
+      realm = localStorage.getItem('knight-realm');
+      if (realm === 'royal') document.documentElement.classList.add('realm-royal');
+    } catch (e) {}
+
+    var heroBase = "{{ '/assets/images/knight/' | relative_url }}";
+    var preload = document.createElement('link');
+    preload.rel = 'preload';
+    preload.as = 'image';
+    preload.type = 'image/webp';
+    preload.href = heroBase + (realm === 'royal' ? 'dark-hero.webp' : 'white-hero.webp');
+    document.head.appendChild(preload);
+
+    window.addEventListener('load', function() {
+      var loadAlternate = function() {
+        var isRoyal = document.documentElement.classList.contains('realm-royal');
+        var image = new Image();
+        image.src = heroBase + (isRoyal ? 'white-hero.webp' : 'dark-hero.webp');
+      };
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(loadAlternate, { timeout: 2000 });
+      } else {
+        window.setTimeout(loadAlternate, 500);
+      }
+    }, { once: true });
+  })();
+</script>
+{% else %}
 <script>
   (function() {
     try {
@@ -15,6 +43,7 @@
     } catch (e) {}
   })();
 </script>
+{% endif %}
 <script src="{{ '/assets/js/lib/lenis.min.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/lib/gsap.min.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/lib/ScrollTrigger.min.js' | relative_url }}" defer></script>

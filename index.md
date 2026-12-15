@@ -59,6 +59,10 @@ toc: false
   <div class="k-reveal">
     <div class="k-poster-frame">
       <img src="{{ '/assets/images/knight/poster-intro.webp' | relative_url }}"
+           srcset="{{ '/assets/images/knight/poster-intro-600.webp' | relative_url }} 600w,
+                   {{ '/assets/images/knight/poster-intro-900.webp' | relative_url }} 900w,
+                   {{ '/assets/images/knight/poster-intro.webp' | relative_url }} 1200w"
+           sizes="(max-width: 720px) 92vw, (max-width: 1024px) 660px, 590px"
            alt="ASK 哥特式个人介绍海报"
            width="1200" height="1600"
            data-lightbox="{{ '/assets/images/knight/poster-full.webp' | relative_url }}"
